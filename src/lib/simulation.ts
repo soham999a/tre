@@ -116,6 +116,6 @@ export function checkPaperRisk(input: { capital: number; risk: number; drawdownP
   if (input.risk > input.capital * 0.02) return 'Trade risk exceeds the 2% per-trade capital limit.';
   if (input.drawdownPct >= 10) return 'Portfolio drawdown reached the 10% hard stop.';
   if (input.openPositions >= 3) return 'Maximum of three concurrent paper positions reached.';
-  if (input.daysToExpiry < 2 && input.highGamma) return 'Entry blocked: expiry is within two days and illustrative gamma risk is high.';
+  if (input.daysToExpiry <= 2 && input.highGamma) return 'Entry blocked: expiry is within two days and illustrative gamma risk is high.';
   return null;
 }
