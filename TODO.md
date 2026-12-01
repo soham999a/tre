@@ -96,3 +96,11 @@
 - Show a mock RBI Policy / US CPI / Union Budget event calendar. Within ±30 minutes of a mock event, block all new paper entries and flag open positions for manual synthetic review. Retain prior six-stage agent flow, all UI, original risk caps and quantum isolation.
 - Add faint Square-of-Nine level lines and Gann pressure-date indicator to Overview; show timing badge and Gann proximity in Strategy Lab; log Liquidity Sweep and Chop Veto tags in Paper Desk.
 - Do not claim scientific proof, 95% win rate, compliance, live data, or order-routing capability. Keep all astronomy, levels, and overlays synthetic / illustrative.
+
+## Historical data, real backtest and optional live overlay — completed 29 Nov 2026
+- Bundle 10 years of public daily candles plus recent 15-minute candles for NIFTY 50 / BANK NIFTY in `public/data/historical.json` with a reproducible `scripts/fetch-history.ps1` (`-DailyRange 10y` default); load at runtime and show provenance/as-of.
+- Replace the fixed synthetic return array with a real 126-session train / one-month test walk-forward on daily candles, next-open entries, ATR stops/targets, editable friction, equity curve, window and trade logs, and unchanged review warnings.
+- Compute classic pivot and Fibonacci support/resistance from candles; derive ATR(14), realized volatility, zone crossings and 10–20 point liquidity sweeps instead of manual-only inputs. Keep manual toggles for scenario testing.
+- Add an opt-in live quote adapter (fixture or public endpoint) with market-hours gating, 60-second polling, explicit status, and no credentials or order path. Keep all hard paper-risk vetoes, quantum isolation and paper-only labels.
+- Add an offline algorithm replay over the 10-year archive: 114 monthly checkpoints feed candle-derived regime/ATR/RV/S-R/sweep/chop/swing inputs into the decision snapshot and risk-gate scenarios, with no live adapter, broker or order.
+- Update `README.md` and `README-strategy.md` with data boundaries; keep no win-rate/performance claim and no compliance claim.

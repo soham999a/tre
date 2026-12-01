@@ -15,7 +15,7 @@ type SessionPoint = {
   put: number;
 };
 
-const SESSION_POINTS: SessionPoint[] = [
+export const SESSION_POINTS: SessionPoint[] = [
   { time: '09:15', call: 214.5, put: 188.2 },
   { time: '09:45', call: 207.8, put: 192.6 },
   { time: '10:15', call: 199.4, put: 198.1 },

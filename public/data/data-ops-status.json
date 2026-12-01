@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-01T16:55:31.070252+00:00",
+  "state": "warn",
+  "lastRunAt": "2026-12-01T16:55:27.544297+00:00",
+  "lastSuccessAt": "2026-12-01T16:55:27.544297+00:00",
+  "latestTradingDay": "2026-11-26",
+  "expectedTradingDay": "2026-11-30",
+  "daysBehind": 2,
+  "stale": true,
+  "archive": {
+    "exists": true,
+    "verified": true,
+    "entries": 10460,
+    "rawFiles": 10458,
+    "bytes": 2309560256,
+    "range": {
+      "start": "2016-11-28",
+      "end": "2026-11-27"
+    },
+    "files": 10458,
+    "missing": 607
+  },
+  "fo": {
+    "exists": true,
+    "range": {
+      "first": "2024-10-01",
+      "last": "2026-11-26"
+    },
+    "days": 474,
+    "symbols": [
+      "NIFTY",
+      "BANKNIFTY",
+      "FINNIFTY",
+      "MIDCPNIFTY",
+      "NIFTYNXT50"
+    ],
+    "strategies": [
+      "Short straddle",
+      "Iron condor",
+      "Bull put spread",
+      "Directional future"
+    ],
+    "bytes": 3784542
+  },
+  "steps": [
+    {
+      "name": "Archive check",
+      "status": "pass",
+      "detail": "10,458 raw files, 2,202.6 MB, CRC PASS",
+      "durationMs": 3407
+    },
+    {
+      "name": "F&O replay file",
+      "status": "pass",
+      "detail": "474 days, 3.6 MB, 5 symbols",
+      "durationMs": 91
+    },
+    {
+      "name": "Stale-data guard",
+      "status": "warn",
+      "detail": "Latest replay date 2026-11-26 is behind expected weekday 2026-11-30 (2 weekday(s)). Replay is labelled stale; refresh the official archive.",
+      "durationMs": 0
+    }
+  ],
+  "logFile": "data/data-ops/last-run.log",
+  "note": "Local official-data automation only. No broker, order, live feed or paid data. Daily settlement replay is research-only."
+}

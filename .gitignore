@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Large raw exchange archive and local-only Data Ops artifacts.
+# The website reads the small generated files in public/data/ instead.
+/data/
+*.log

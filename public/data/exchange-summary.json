@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-11-30T07:38:38.287679+00:00",
+  "range": {
+    "start": "2016-11-28",
+    "end": "2026-11-27"
+  },
+  "sources": [
+    {
+      "key": "nse_eq",
+      "label": "NSE equity bhavcopy (old ZIP + delivery CSV)",
+      "files": 2554,
+      "missing": 56,
+      "bytes": 229422095,
+      "first": "2016-11-28",
+      "last": "2026-11-27"
+    },
+    {
+      "key": "nse_idx",
+      "label": "NSE index daily close summary",
+      "files": 2460,
+      "missing": 150,
+      "bytes": 10711559,
+      "first": "2016-11-28",
+      "last": "2026-11-27"
+    },
+    {
+      "key": "nse_fo",
+      "label": "NSE F&O bhavcopy (old archive + UDiFF ZIP from 2024)",
+      "files": 2383,
+      "missing": 227,
+      "bytes": 1697241621,
+      "first": "2016-11-28",
+      "last": "2026-11-27"
+    },
+    {
+      "key": "bse_cm",
+      "label": "BSE cash-market bhavcopy (old ZIP + UDiFF CM)",
+      "files": 2470,
+      "missing": 140,
+      "bytes": 347042005,
+      "first": "2016-11-28",
+      "last": "2026-11-27"
+    },
+    {
+      "key": "bse_fo",
+      "label": "BSE derivatives bhavcopy (UDiFF FO, from 2024-07-08)",
+      "files": 591,
+      "missing": 34,
+      "bytes": 18933095,
+      "first": "2024-07-08",
+      "last": "2026-11-27"
+    }
+  ],
+  "totals": {
+    "files": 10458,
+    "missing": 607,
+    "bytes": 2303350375
+  },
+  "normalized": {
+    "NIFTY 50": {
+      "sessions": 2459,
+      "first": "2016-11-28",
+      "last": "2026-11-27"
+    },
+    "BANK NIFTY": {
+      "sessions": 2459,
+      "first": "2016-11-28",
+      "last": "2026-11-27"
+    }
+  },
+  "archive": {
+    "file": "exchange-raw.zip",
+    "entries": 10460,
+    "rawFiles": 10458,
+    "bytes": 2309560256,
+    "verified": true
+  },
+  "note": "Free official NSE/BSE end-of-day files. Offline research only; no live feed, broker access or orders."
+}

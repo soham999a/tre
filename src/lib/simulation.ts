@@ -35,6 +35,16 @@ export const DEFAULT_COSTS: CostInputs = {
   otmSlippagePct: 0.2,
 };
 
+/** Shared friction formula for both the synthetic sample and historical engine. Research assumptions only. */
+export function frictionCost(costs: CostInputs, turnover: number, notional: number): number {
+  const sttPct = costs.optionsSttPct * 0.75 + costs.futuresSttPct * 0.25;
+  const exchangePct = costs.exchangeOptionsPct * 0.75 + costs.exchangeFuturesPct * 0.25;
+  const slippagePct = (costs.liquidSlippagePct + costs.otmSlippagePct) / 2;
+  const costRate = (sttPct + exchangePct + slippagePct) / 100;
+  const gstOnCharges = ((exchangePct + 0.03) * costs.gstPct) / 10000;
+  return (costRate + gstOnCharges) * turnover * notional;
+}
+
 export const STRATEGIES: { name: Strategy; short: string; bias: string; fit: string; score: number }[] = [
   { name: 'Iron condor', short: 'Defined-risk neutral', bias: 'RANGE', fit: '92%', score: 0.82 },
   { name: 'Bull put spread', short: 'Defined-risk bullish', bias: 'BULLISH', fit: '78%', score: 0.68 },

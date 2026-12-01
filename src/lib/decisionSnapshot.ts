@@ -46,14 +46,28 @@ function syntheticLabels(current: Regime, point: number, instrument: IndexInstru
   return rotated;
 }
 
-export function createDecisionSnapshot(input: { instrument: IndexInstrument; capital: 5000 | 10000; selectedPoint: number; selectedStrategy?: Strategy; timingAlertHigh?: boolean; liquiditySweep?: boolean; }): DecisionSnapshot {
+export function createDecisionSnapshot(input: {
+  instrument: IndexInstrument;
+  capital: 5000 | 10000;
+  selectedPoint: number;
+  selectedStrategy?: Strategy;
+  timingAlertHigh?: boolean;
+  liquiditySweep?: boolean;
+  /** Optional observed context; fallbacks remain explicitly synthetic fixtures. */
+  spot?: number;
+  iv?: number;
+  dte?: number;
+  maxPain?: number;
+  oiConcentration?: number;
+  midPrice?: number;
+}): DecisionSnapshot {
   const point = Math.max(0, Math.min(11, Math.floor(input.selectedPoint)));
   const instrument = input.instrument;
   const currentRegime = REGIME_AT_POINT[point];
   const markov = buildMarkovModel(syntheticLabels(currentRegime, point, instrument), currentRegime);
   const widening = getExplorationWidening(markov.probabilityOfStaying);
   const rvIv = getSimulatedRvIvFixture(instrument === 'NIFTY 50' ? 'NIFTY' : 'BANKNIFTY');
-  const spot = instrument === 'NIFTY 50' ? 24318.4 : 48632.75;
+  const spot = input.spot ?? (instrument === 'NIFTY 50' ? 24318.4 : 48632.75);
   const garch = garch_vol_forecast_t1(instrument === 'NIFTY 50' ? 'NIFTY' : 'BANKNIFTY');
   const egarch = egarch_leverage_term(instrument === 'NIFTY 50' ? 'NIFTY' : 'BANKNIFTY');
   const positionAdjustment = adjustForHighVolTrend(currentRegime === 'high-vol trend', egarch.term, true);
@@ -78,8 +92,8 @@ export function createDecisionSnapshot(input: { instrument: IndexInstrument; cap
   const chosenStrategy = input.selectedStrategy ?? topStrategy;
   const explorationRate = pureExploration ? 1 : input.timingAlertHigh ? 0.05 : 0.25;
   const selectorStrategy = chosenStrategy === 'Iron condor' ? 'iron_condor' : chosenStrategy === 'Bull put spread' ? 'bull_put_spread' : chosenStrategy === 'Short straddle' ? 'sell' : chosenStrategy === 'Directional future' ? 'buy' : 'any';
-  const strikeSelection = selectStrikes({ capital: input.capital, spot, iv: (instrument === 'NIFTY 50' ? 14.82 : 17.3), dte: 2, strategy: selectorStrategy, rvIvBias: structuralBias === 'sell-options' ? 'overpriced' : structuralBias === 'buy-options' ? 'underpriced' : 'fair', maxPain: instrument === 'NIFTY 50' ? 24300 : 48600, oiConcentration: 0.64, underlying: instrument === 'NIFTY 50' ? 'NIFTY' : 'BANKNIFTY' });
-  const aco = createAcoSlicePlan({ quantity: instrument === 'NIFTY 50' ? 100 : 60, slices: 5, midPrice: 142 + point * 0.7, depthPerLevel: 80, tickSize: 0.05, baseDelayMs: 300, initialPheromone: 1 });
+  const strikeSelection = selectStrikes({ capital: input.capital, spot, iv: input.iv ?? (instrument === 'NIFTY 50' ? 14.82 : 17.3), dte: input.dte ?? 2, strategy: selectorStrategy, rvIvBias: structuralBias === 'sell-options' ? 'overpriced' : structuralBias === 'buy-options' ? 'underpriced' : 'fair', maxPain: input.maxPain ?? (instrument === 'NIFTY 50' ? 24300 : 48600), oiConcentration: input.oiConcentration ?? 0.64, underlying: instrument === 'NIFTY 50' ? 'NIFTY' : 'BANKNIFTY' });
+  const aco = createAcoSlicePlan({ quantity: instrument === 'NIFTY 50' ? 100 : 60, slices: 5, midPrice: input.midPrice ?? 142 + point * 0.7, depthPerLevel: 80, tickSize: 0.05, baseDelayMs: 300, initialPheromone: 1 });
   const riskVeto = strikeSelection.insufficientCapital ? strikeSelection.message : null;
   return { instrument, capital: input.capital, selectedPoint: point, currentRegime, markov, widening, rvIv, garch, egarch, positionAdjustment, hmm, topStrategy, strategyScores, instruments: strikeSelection.candidates, instrumentMessage: strikeSelection.message, aco, riskVeto, timingMode, explorationRate, consolidation, liquiditySweep: input.liquiditySweep ?? false, synthetic: true };
 }
